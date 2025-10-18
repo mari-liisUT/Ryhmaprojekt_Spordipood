@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="et">
+  <meta charset="utf-8">
+  <head>
+  <title>Ostukorv - FitHub</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="stiilifail.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  </head>
+<header>
+  <!-- Lisame pealdisse logo, otsingu ja ostukorvi sümboli, millele vajutades saab liikuda ostukorvi -->
+    <a href="Index.html" class="logo" >FitHub</a>
+    <div class="search">
+      <i class="bi bi-search"></i>
+      <input type="text" placeholder="Otsi...">
+    </div>
+    <div class="icons">
+      <i class="bi bi-person"></i>
+      <a href="Ostukorv.html" class="cart-link">
+        <i class="bi bi-cart3"></i>
+      </a>
+    </div>
+  </header>
+<body>
+  <div class="container">
+    <h1>Ostukorv</h1>
+    <div id="content"></div>
+  </div>
+
+  <script>
+    const EUR = n => n.toFixed(2).replace('.', ',') + ' €';
+
+    function renderCart(){
+      const wrap = document.getElementById('content');
+      const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+
+      if(!cart.length){
+        wrap.innerHTML = `<div class="empty">Sinu ostukorv on tühi. <a href="Index.html">Tagasi poodi</a></div>`;
+        return;
+      }
+
+      /*Jope ostmine*/
+      const item = cart[0];
+
+      wrap.innerHTML = `
+        <div class="sub">1 toode</div>
+        <div class="cart">
+          <div class="left">
+            <img class="product-img" src="${item.image}" alt="${item.name}">
+            <div>
+              <div class="title">${item.name}</div>
+              <div class="pair"><span class="muted">Suurus:</span> ${item.size}</div>
+              <div class="pair"><span class="muted">Kogus:</span> ${item.qty}</div>
+            </div>
+          </div>
+
+          <div class="right">
+            <div class="price">Hind: <strong>${EUR(item.price)}</strong></div>
+
+            <div class="label">Vali tarne</div>
+            <select id="tarne" class="select">
+              <option value="3.99">Pakiautomaati 3.99 €</option>
+              <option value="5.49">Kuller 5.49 €</option>
+              <option value="0">Tulen ise järgi 0 €</option>
+            </select>
+
+            <div class="line"></div>
+            <div class="total-row">
+              <div class="total-label">Kokku</div>
+              <div class="total-sum" id="kokku">—</div>
+            </div>
+
+            <button class="btn" id="pay">Maksa</button>
+          </div>
+        </div>
+      `;
+/* Raha, mis tuleb kokku maksta*/
+      const tarne = document.getElementById('tarne');
+      const kokku = document.getElementById('kokku');
+
+      const updateTotal = () => {
+        const shipping = parseFloat(tarne.value || '0');
+        const sum = item.price * item.qty + shipping;
+        kokku.textContent = EUR(sum);
+      };
+      tarne.addEventListener('change', updateTotal);
+      updateTotal();
+
+      document.getElementById('pay').addEventListener('click', () => {
+        alert('Siit liiguksid edasi makselehele, aga hetkel saad liikuda nt tagasi avalehele, kui vajutad FitHub-i logo peale.');
+      });
+    }
+    renderCart();
+  </script>
+
+<!-- Jalus -->
+  <footer class="site-footer">
+  <div class="footer-grid container">
+    <!-- Logo + sotsiaalmeedia-->
+    <div class="footer-brand">
+      <a href="Index.html" class="logo">FitHub</a>
+      <p>Sinu spordipood – varustus igaks treeninguks.</p>
+
+      <div class="footer-social">
+        <a href="#" aria-label="Instagram" title="Instagram">
+          <i class="bi bi-instagram"></i>
+        </a>
+        <a href="#" aria-label="Facebook" title="Facebook">
+          <i class="bi bi-facebook"></i>
+        </a>
+        <a href="#" aria-label="YouTube" title="YouTube">
+          <i class="bi bi-youtube"></i>
+        </a>
+      </div>
+    </div>
+
+    <!-- Kiirlingid -->
+    <nav class="footer-links" aria-label="Kiirlingid">
+      <h4>Lehed</h4>
+      <ul>
+        <li><a href="Index.html">Esileht</a></li>
+        <li><a href="#">Sooduspakkumised</a></li>
+        <li><a href="#">Naised</a></li>
+        <li><a href="#">Mehed</a></li>
+        <li><a href="#">Lapsed</a></li>
+      </ul>
+    </nav>
+
+    <!-- Abi & tugi -->
+    <nav class="footer-links" aria-label="Tugi">
+      <h4>Abi</h4>
+      <ul>
+        <li><a href="#">Kohaletoimetamine</a></li>
+        <li><a href="#">Tagastus & vahetus</a></li>
+        <li><a href="#">KKK</a></li>
+        <li><a href="#">Võta ühendust</a></li>
+      </ul>
+    </nav>
+
+    <!-- Kontakt -->
+    <div class="footer-contact">
+      <h4>Kontakt</h4>
+      <p>E-post: <a href="mailto:tugi@fithub.ee">tugi@fithub.ee</a></p>
+      <p>Tel: <a href="tel:+3725555555">+372 5555 555</a></p>
+      <p>Avatud: E–R 10–18</p>
+    </div>
+  </div>
+
+  <!-- Et leht oleks nii öelda copy righted/turvaline -->
+  <div class="footer-bottom">
+    <p>© <span id="year"></span> FitHub. Kõik õigused kaitstud.</p>
+    <p><a href="#">Privaatsus</a> · <a href="#">Kasutustingimused</a></p>
+  </div>
+</footer>
+
+<script>
+  // Aasta uuendamine automaatselt
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
